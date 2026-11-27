@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ymv7rmcguybr"]
+
+[ext_resource type="Script" path="res://Scripts/GravityZone.cs" id="1_grav"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grav"]
+size = Vector2(48, 60)
+
+[node name="GravityZone" type="Area2D"]
+script = ExtResource("1_grav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_grav")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ch8g80ybw0dds"]
+
+[ext_resource type="Script" path="res://Scripts/SolidBlock.cs" id="1_solid"]
+[ext_resource type="Shader" path="res://Assets/Shaders/neon_glow.gdshader" id="2_shader"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_solid"]
+size = Vector2(64, 32)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_solid"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_solid"]
+shader = ExtResource("2_shader")
+shader_parameter/glow_color = Color(0.8, 0.2, 1, 1)
+shader_parameter/center_color = Color(0.1, 0.1, 0.1, 1)
+shader_parameter/border_thickness = 0.08
+shader_parameter/glow_intensity = 2.2
+
+[node name="HalfBlockBottom" type="StaticBody2D"]
+script = ExtResource("1_solid")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_solid")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 16)
+material = SubResource("ShaderMaterial_solid")
+scale = Vector2(64, 32)
+texture = SubResource("CanvasTexture_solid")

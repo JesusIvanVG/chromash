@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+build/ 
+.godot/ 
+bin/ 
+obj/ 
+build/ 
+build/ 
+build/ 
+.godot/ 
+bin/ 
+obj/ 

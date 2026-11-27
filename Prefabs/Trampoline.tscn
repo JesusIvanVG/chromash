@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Trampoline.cs" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trampoline"]
+size = Vector2(64, 24)
+
+[node name="Trampoline" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_trampoline")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.2, 0.4, 1, 1)
+polygon = PackedVector2Array(-32, 32, -28, 16, -23, 9, -16, 4, 0, 0, 16, 4, 23, 9, 28, 16, 32, 32)
+
+[node name="Border" type="Line2D" parent="."]
+points = PackedVector2Array(-32, 32, -28, 16, -23, 9, -16, 4, 0, 0, 16, 4, 23, 9, 28, 16, 32, 32, -32, 32)
+width = 2.5
+default_color = Color(0.8, 0.2, 1, 0.9)

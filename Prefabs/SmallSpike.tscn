@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c5m38k1ibldhb"]
+
+[ext_resource type="Script" path="res://Scripts/Spike.cs" id="1_spike"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_spike"]
+points = PackedVector2Array(0, 12, 10, 32, -10, 32)
+
+[node name="SmallSpike" type="Area2D"]
+script = ExtResource("1_spike")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ConvexPolygonShape2D_spike")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(0, 12, 10, 32, -10, 32)
+
+[node name="Border" type="Line2D" parent="."]
+points = PackedVector2Array(0, 12, 10, 32, -10, 32, 0, 12)
+width = 2.0
+default_color = Color(0.8, 0.2, 1, 0.9)

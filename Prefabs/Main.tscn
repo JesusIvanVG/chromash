@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bku0fe6l64tkk"]
+
+[ext_resource type="PackedScene" uid="uid://c6y0scwb5tx11" path="res://Prefabs/Player.tscn" id="1_fiuxw"]
+[ext_resource type="Script" uid="uid://cu2ovsnkhwgv7" path="res://Scripts/LevelMapper.cs" id="2_script"]
+[ext_resource type="Script" uid="uid://chla6awig0pm" path="res://Scripts/GameManager.cs" id="5_manager"]
+[ext_resource type="PackedScene" path="res://UI/HUD.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://UI/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" path="res://UI/GameOver.tscn" id="8_gameover"]
+[ext_resource type="PackedScene" uid="uid://backgrounduid" path="res://Prefabs/Background.tscn" id="9_bg"]
+[ext_resource type="Script" path="res://Scripts/PlatformManager.cs" id="10_platform"]
+
+[sub_resource type="TileSet" id="TileSet_8h7ji"]
+physics_layer_0/collision_layer = 1
+
+[node name="Main" type="Node2D" unique_id=868425321]
+
+[node name="GameManager" type="Node" parent="." unique_id=1865899183]
+script = ExtResource("5_manager")
+
+[node name="PlatformManager" type="Node" parent="." unique_id=1865899184]
+script = ExtResource("10_platform")
+
+[node name="ParallaxBackground" parent="." unique_id=633693341 instance=ExtResource("9_bg")]
+
+[node name="Player" parent="." unique_id=743534062 instance=ExtResource("1_fiuxw")]
+position = Vector2(100, 450)
+
+[node name="LevelMapper" type="Node2D" parent="." unique_id=659794170]
+script = ExtResource("2_script")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=279804890]
+
+[node name="HUD" parent="CanvasLayer" unique_id=1805052452 instance=ExtResource("6_hud")]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=2053448305 instance=ExtResource("7_pause")]
+visible = false
+
+[node name="GameOver" parent="CanvasLayer" unique_id=150862367 instance=ExtResource("8_gameover")]
+visible = false
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=513104713]
+tile_set = SubResource("TileSet_8h7ji")

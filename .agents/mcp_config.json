@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "godot-mcp": {
+      "command": "/home/ubuntu/.nvm/versions/node/v26.5.0/bin/npx",
+      "args": [
+        "-y",
+        "@yanhuifair/godot-mcp",
+        "-p",
+        "/home/ubuntu/Descargas/chromash (2)/chromash"
+      ]
+    }
+  }
+}

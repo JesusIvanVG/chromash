@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://backgrounduid"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+colors = PackedColorArray(0.0313726, 0.0196078, 0.0627451, 1, 0.0901961, 0.0392157, 0.164706, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_bg"]
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_bg")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="."]
+motion_mirroring = Vector2(1024, 0)
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer"]
+texture = SubResource("CanvasTexture_bg")
+modulate = Color(0.15, 0.1, 0.3, 0.5)
+centered = false
+scale = Vector2(1024, 600)
